@@ -1,0 +1,6 @@
+# Copy this file to .dev.vars (gitignored) for local `wrangler pages dev` testing.
+# Never commit a real key — this file is a template only.
+ANTHROPIC_API_KEY=sk-ant-your-real-key-here
+
+# Optional: pin a specific model instead of the chat.js default (claude-haiku-5-5).
+# ANTHROPIC_MODEL=claude-haiku-5-5

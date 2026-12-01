@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scalarix: Agentic AI Consultancy for FinTech &amp; Banking</title>
+<meta name="description" content="Scalarix is a remote-first agentic AI consultancy for FinTech and Banking, covering AI transformation, risk modelling, pricing strategy, and compliance-safe agentic deployments for regulated institutions.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23121210'/%3E%3Ctext x='50' y='68' font-size='58' font-family='monospace' fill='%2322d9a3' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#121210;
+    --bg-alt:#1a1a17;
+    --panel:#1c1c19;
+    --panel-border:#302f2a;
+    --cream:#f2ede0;
+    --cream-text:#1a1812;
+    --cream-dim:#6b6558;
+    --text:#f1eee6;
+    --text-dim:#a39d8d;
+    --text-faint:#6b665a;
+    --accent:#22d9a3;
+    --accent-cream:#0e8f6b;
+    --accent-soft:rgba(34,217,163,0.12);
+    --amber:#ffb020;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --display: 'Oswald', 'Inter', sans-serif;
+    --maxw:1100px;
+    --radius:20px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth; scroll-padding-top:84px;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+  section{padding:88px 0;}
+  section + section{border-top:1px solid var(--panel-border);}
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(18,18,16,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--panel-border);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:16px; padding-bottom:16px;
+  }
+  .logo{
+    font-family:var(--display); font-weight:700; font-size:20px; letter-spacing:0.5px;
+    color:var(--text); display:flex; align-items:center; gap:6px; text-transform:uppercase;
+  }
+  .logo .dot{color:var(--accent);}
+  nav ul{list-style:none; display:flex; align-items:center; gap:30px;}
+  nav ul a{color:var(--text-dim); font-size:12.5px; font-weight:600; text-transform:uppercase; letter-spacing:1px;}
+  nav ul a:hover{color:var(--text); text-decoration:none;}
+  .nav-cta{
+    background:var(--cream); color:var(--cream-text) !important; padding:10px 20px;
+    border-radius:999px; font-weight:700; font-size:12px; letter-spacing:1px;
+  }
+  .nav-cta:hover{opacity:0.85; text-decoration:none;}
+  .mobile-hide{display:flex;}
+
+  /* ---------- hero ---------- */
+  .hero{padding:90px 0 60px; position:relative; overflow:hidden;}
+  .hero::before{
+    content:''; position:absolute; inset:0; pointer-events:none; opacity:0.5;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 1px, transparent 1px, transparent 64px),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 1px, transparent 1px, transparent 64px);
+    -webkit-mask-image:radial-gradient(ellipse 80% 60% at 30% 10%, black 0%, transparent 72%);
+            mask-image:radial-gradient(ellipse 80% 60% at 30% 10%, black 0%, transparent 72%);
+  }
+  .hero .wrap{position:relative; z-index:1;}
+  .eyebrow{
+    font-family:var(--mono); color:var(--accent); font-size:13px;
+    letter-spacing:1.5px; text-transform:uppercase; margin-bottom:22px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{
+    content:''; width:8px; height:8px; border-radius:50%; background:var(--accent);
+    box-shadow:0 0 12px var(--accent); display:inline-block;
+  }
+  h1{
+    font-family:var(--display); text-transform:uppercase; font-size:clamp(34px, 5.6vw, 62px); font-weight:700; line-height:1.06;
+    letter-spacing:-0.5px; max-width:880px;
+  }
+  h1 .grad{color:var(--accent);}
+  .hero-sub{margin-top:24px; font-size:18px; color:var(--text-dim); max-width:680px;}
+  .hero-ctas{margin-top:36px; display:flex; gap:14px; flex-wrap:wrap; align-items:center;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; font-weight:700; font-size:13px;
+    text-transform:uppercase; letter-spacing:0.8px;
+    padding:15px 24px; border-radius:999px; cursor:pointer; border:1px solid transparent;
+  }
+  .btn-primary{background:var(--cream); color:var(--cream-text);}
+  .btn-primary:hover{opacity:0.85; text-decoration:none;}
+  .btn-ghost{background:transparent; color:var(--text); border-color:var(--panel-border);}
+  .btn-ghost:hover{border-color:var(--accent); color:var(--accent); text-decoration:none;}
+
+  .cap-badges{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px;}
+  .cap-badge{
+    font-family:var(--mono); font-size:12px; font-weight:600; padding:8px 14px; border-radius:999px;
+    border:1px solid rgba(34,217,163,0.35); background:var(--accent-soft); color:var(--accent);
+    text-transform:uppercase; letter-spacing:0.5px;
+  }
+
+  .hero-meta{
+    margin-top:56px; display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+    border-top:1px solid var(--panel-border); border-bottom:1px solid var(--panel-border);
+  }
+  .hero-meta div{padding:22px 20px 22px 0;}
+  .hero-meta .num{font-family:var(--display); font-size:26px; font-weight:700; color:var(--accent); text-transform:uppercase;}
+  .hero-meta .lbl{font-size:11.5px; color:var(--text-dim); margin-top:4px; text-transform:uppercase; letter-spacing:0.5px;}
+
+  .scroll-badge{
+    position:absolute; right:24px; bottom:18px; width:88px; height:88px; z-index:2;
+    display:none; align-items:center; justify-content:center;
+  }
+  .scroll-badge-spin{width:100%; height:100%; animation:spin 16s linear infinite; color:var(--text-faint);}
+  .scroll-badge-arrow{position:absolute; font-size:16px; color:var(--accent); font-weight:700;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  /* ---------- marquee ---------- */
+  .marquee-section{border-top:1px solid var(--panel-border); overflow:hidden; background:var(--bg);}
+  .marquee-wrap{
+    overflow:hidden; background:var(--cream);
+    transform:rotate(-1.6deg) scale(1.04);
+    border-top:1px solid var(--panel-border); border-bottom:1px solid var(--panel-border);
+  }
+  .marquee-track{display:flex; white-space:nowrap; animation:marquee 22s linear infinite; width:max-content;}
+  .marquee-track span{
+    font-family:var(--display); font-weight:700; font-size:clamp(24px,4vw,40px); color:var(--cream-text);
+    text-transform:uppercase; letter-spacing:1px; padding:16px 28px; flex-shrink:0;
+  }
+  .marquee-track span.dim{color:var(--accent-cream); opacity:0.8;}
+  @keyframes marquee{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+
+  /* ---------- tool strip ---------- */
+  .tool-strip{padding:44px 0;}
+  .tool-strip-headline{
+    text-align:center; font-family:var(--display); text-transform:uppercase; font-weight:600;
+    font-size:clamp(16px,2.2vw,20px); color:var(--text-dim); max-width:720px; margin:0 auto 30px;
+    line-height:1.3;
+  }
+  .tool-strip-label{text-align:center; font-family:var(--mono); font-size:12px; letter-spacing:2px; color:var(--text-faint); text-transform:uppercase; margin-bottom:24px;}
+  .tool-row{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; align-items:center;}
+  .tool-row span.tool-name{font-family:var(--display); text-transform:uppercase; letter-spacing:1px; color:var(--text-dim); font-size:15px; padding:0 6px;}
+  .tool-row span.dot-sep{color:var(--panel-border);}
+
+  /* ---------- section headers ---------- */
+  .section-head{margin-bottom:44px; max-width:680px;}
+  .section-tag{
+    font-family:var(--mono); font-size:12.5px; color:var(--accent); letter-spacing:1.2px;
+    text-transform:uppercase; margin-bottom:12px;
+  }
+  h2{font-family:var(--display); font-size:clamp(28px,3.6vw,38px); font-weight:700; letter-spacing:-0.3px; text-transform:uppercase; line-height:1.08;}
+  h2.big{font-size:clamp(44px,8vw,96px); line-height:0.92;}
+  .section-desc{margin-top:14px; color:var(--text-dim); font-size:16px;}
+
+  /* ---------- agent terminal ---------- */
+  .terminal{background:var(--panel); border:1px solid var(--panel-border); border-radius:var(--radius); overflow:hidden;}
+  .terminal-bar{display:flex; align-items:center; gap:8px; padding:12px 16px; background:var(--bg-alt); border-bottom:1px solid var(--panel-border); flex-wrap:nowrap; overflow:hidden;}
+  .terminal-bar span.r, .terminal-bar span.y, .terminal-bar span.g{width:11px; height:11px; border-radius:50%; display:inline-block; flex-shrink:0;}
+  .terminal-bar .r{background:#ff5f57;} .terminal-bar .y{background:#febc2e;} .terminal-bar .g{background:#28c840;}
+  .terminal-title{margin-left:10px; font-family:var(--mono); font-size:12.5px; color:var(--text-faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;}
+  .terminal-body{padding:22px 22px 18px; font-family:var(--mono); font-size:14px;}
+  #chat-log{min-height:210px; max-height:340px; overflow-y:auto; display:flex; flex-direction:column; gap:14px; padding-bottom:14px;}
+  .msg{max-width:88%;}
+  .msg .who{font-size:11.5px; color:var(--text-faint); margin-bottom:4px; letter-spacing:0.5px;}
+  .msg.user{align-self:flex-end; text-align:right;}
+  .msg.user .who{color:var(--amber);}
+  .msg.agent .who{color:var(--accent);}
+  .msg .bubble{display:inline-block; padding:10px 14px; border-radius:10px; line-height:1.55; font-size:13.5px;}
+  .msg.agent .bubble{background:var(--accent-soft); border:1px solid rgba(34,217,163,0.25); color:var(--text); text-align:left;}
+  .msg.user .bubble{background:var(--bg-alt); border:1px solid var(--panel-border); color:var(--text-dim);}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 18px;}
+  .chip{font-family:var(--mono); font-size:12px; color:var(--text-dim); background:var(--bg-alt); border:1px solid var(--panel-border); border-radius:999px; padding:7px 13px; cursor:pointer;}
+  .chip:hover{border-color:var(--accent); color:var(--accent);}
+  .chat-input-row{display:flex; gap:10px; border-top:1px solid var(--panel-border); padding-top:16px;}
+  .chat-input-row input{flex:1; background:var(--bg-alt); border:1px solid var(--panel-border); color:var(--text); padding:12px 14px; border-radius:7px; font-family:var(--mono); font-size:13.5px;}
+  .chat-input-row input:focus{outline:none; border-color:var(--accent);}
+  .chat-input-row button{background:var(--cream); color:var(--cream-text); border:none; padding:0 22px; border-radius:999px; font-weight:700; font-family:var(--mono); cursor:pointer; font-size:13px;}
+  .agent-note{margin-top:14px; font-size:12px; color:var(--text-faint); font-family:var(--mono);}
+
+  /* ---------- services ---------- */
+  .service-stack{display:flex; flex-direction:column; gap:20px;}
+  .service-card{border-radius:var(--radius); padding:44px; display:flex; flex-direction:column; gap:16px;}
+  .service-card.card-dark{background:var(--panel); border:1px solid var(--panel-border);}
+  .service-card.card-cream{background:var(--cream); color:var(--cream-text);}
+  .service-num{font-family:var(--mono); font-size:12.5px; color:var(--text-faint); letter-spacing:1px;}
+  .service-card.card-cream .service-num{color:var(--accent-cream);}
+  .service-card h3{font-family:var(--display); text-transform:uppercase; font-size:clamp(22px,3vw,30px); font-weight:700; line-height:1.1; max-width:480px;}
+  .service-card p{color:var(--text-dim); font-size:15px; max-width:560px;}
+  .service-card.card-cream p{color:var(--cream-dim);}
+  .pill-link{align-self:flex-start; margin-top:6px; font-family:var(--mono); font-size:12px; letter-spacing:1px; text-transform:uppercase; padding:11px 22px; border-radius:999px; border:1px solid var(--panel-border); color:var(--text);}
+  .service-card.card-cream .pill-link{border-color:rgba(26,24,18,0.25); color:var(--cream-text);}
+  .pill-link:hover{border-color:var(--accent); color:var(--accent); text-decoration:none;}
+  .service-card.card-cream .pill-link:hover{border-color:var(--accent-cream); color:var(--accent-cream);}
+
+  /* ---------- portfolio ---------- */
+  .filter-row{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:40px;}
+  .filter-pill{font-family:var(--mono); font-size:12px; letter-spacing:0.5px; text-transform:uppercase; padding:9px 16px; border-radius:999px; border:1px solid var(--panel-border); color:var(--text-dim); cursor:pointer; background:none;}
+  .filter-pill.active{background:var(--cream); color:var(--cream-text); border-color:var(--cream);}
+  .filter-pill:hover:not(.active){border-color:var(--accent); color:var(--accent);}
+  .portfolio-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .p-card{border-radius:var(--radius); overflow:hidden; border:1px solid var(--panel-border); background:var(--panel); display:flex; flex-direction:column;}
+  .p-thumb{height:140px; position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden;}
+  .p-thumb .glyph{font-family:var(--display); font-weight:700; font-size:44px; color:rgba(255,255,255,0.09); letter-spacing:1px;}
+  .p-thumb-1{background:repeating-linear-gradient(45deg, var(--bg-alt), var(--bg-alt) 10px, var(--panel) 10px, var(--panel) 20px);}
+  .p-thumb-2{background:radial-gradient(circle at 30% 30%, var(--accent-soft), var(--bg-alt) 70%);}
+  .p-thumb-3{background:repeating-linear-gradient(90deg, var(--bg-alt), var(--bg-alt) 1px, var(--panel) 1px, var(--panel) 24px);}
+  .p-thumb-4{background:linear-gradient(135deg, var(--panel), var(--bg-alt));}
+  .p-thumb-5{background:repeating-radial-gradient(circle at 50% 50%, var(--bg-alt), var(--bg-alt) 2px, var(--panel) 2px, var(--panel) 18px);}
+  .p-thumb-6{background:conic-gradient(from 180deg at 50% 50%, var(--bg-alt), var(--panel), var(--bg-alt));}
+  .p-body{padding:22px 22px 26px; display:flex; flex-direction:column; gap:10px; flex:1;}
+  .p-tag{display:flex; align-items:center; gap:7px; font-family:var(--mono); font-size:10.5px; letter-spacing:0.8px; text-transform:uppercase; color:var(--text-faint);}
+  .p-tag .dot{width:7px; height:7px; border-radius:50%; display:inline-block; flex-shrink:0;}
+  .p-tag.live .dot{background:var(--accent); box-shadow:0 0 8px var(--accent);}
+  .p-tag.blueprint .dot{background:var(--amber);}
+  .p-title{font-family:var(--display); text-transform:uppercase; font-size:18px; font-weight:600; line-height:1.18;}
+  .p-desc{font-size:13.5px; color:var(--text-dim);}
+  .p-metric{margin-top:auto; padding-top:14px; border-top:1px dashed var(--panel-border); display:flex; align-items:baseline; gap:8px; font-size:13px; color:var(--text-dim);}
+  .p-metric b{font-family:var(--display); font-size:16px; color:var(--accent); text-transform:uppercase; font-weight:600;}
+  .p-metric .arrow{margin-left:auto; color:var(--text-faint);}
+  .legend{display:flex; gap:22px; flex-wrap:wrap; margin-top:28px; font-family:var(--mono); font-size:12px; color:var(--text-faint);}
+  .legend span{display:inline-flex; align-items:center; gap:7px;}
+  .legend .dot{width:7px; height:7px; border-radius:50%; display:inline-block;}
+  .legend .dot.live{background:var(--accent);}
+  .legend .dot.blueprint{background:var(--amber);}
+
+  @media (max-width:900px){.portfolio-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:620px){.portfolio-grid{grid-template-columns:1fr;}}
+
+  /* ---------- numbered accordion rows ---------- */
+  .row-list{border-top:1px solid var(--panel-border);}
+  .row{border-bottom:1px solid var(--panel-border);}
+  .row-head{width:100%; display:flex; align-items:center; gap:24px; padding:26px 0; background:none; border:none; cursor:pointer; text-align:left; color:var(--text);}
+  .row-num{font-family:var(--mono); font-size:13px; color:var(--text-faint); width:28px; flex-shrink:0;}
+  .row-title{font-family:var(--display); text-transform:uppercase; font-weight:600; letter-spacing:0.2px; font-size:clamp(16px,2.4vw,21px); flex:1;}
+  .row-icon{width:40px; height:40px; border-radius:50%; border:1px solid var(--panel-border); display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--text-dim); transition:transform .3s ease, border-color .3s ease, color .3s ease;}
+  .row.open .row-icon{transform:rotate(180deg); border-color:var(--accent); color:var(--accent);}
+  .row-body{max-height:0; overflow:hidden; transition:max-height .35s ease;}
+  .row-body p{padding:0 0 28px 52px; color:var(--text-dim); font-size:14.5px; line-height:1.65; max-width:680px;}
+  @media (max-width:600px){ .row-body p{padding-left:0;} }
+
+  /* ---------- contact / footer ---------- */
+  .contact-band{background:var(--cream); color:var(--cream-text); border-radius:var(--radius); padding:56px; text-align:center;}
+  .contact-band h2{margin-bottom:14px; color:var(--cream-text);}
+  .contact-band p{color:var(--cream-dim); max-width:560px; margin:0 auto 30px; font-size:16px;}
+  .contact-band .btn-primary{background:var(--cream-text); color:var(--cream);}
+  .contact-band .btn-ghost{color:var(--cream-text); border-color:rgba(26,24,18,0.25);}
+  .contact-band .btn-ghost:hover{border-color:var(--accent-cream); color:var(--accent-cream);}
+  .contact-links{display:flex; justify-content:center; gap:16px; flex-wrap:wrap;}
+
+  footer{padding:0;}
+  .footer-contact{text-align:center; padding:56px 0 40px;}
+  .footer-label{font-family:var(--mono); font-size:12px; color:var(--text-faint); text-transform:uppercase; letter-spacing:1.2px; margin-bottom:14px;}
+  .footer-contact a{display:inline-block; color:var(--text-dim); font-size:16px; margin:0 10px 8px;}
+  .footer-contact a:hover{color:var(--accent);}
+  .footer-note{color:var(--text-faint); font-size:13px; margin-top:6px;}
+  .footer-mark{display:flex; flex-direction:column; align-items:center; gap:14px; padding:0 0 40px; border-top:1px solid var(--panel-border); padding-top:36px;}
+  .footer-logo{width:46px; height:46px; border-radius:50%; border:1px solid var(--panel-border); display:flex; align-items:center; justify-content:center; font-family:var(--display); font-weight:700; color:var(--accent); font-size:18px;}
+  .footer-tagline{font-size:12.5px; color:var(--text-faint); text-transform:uppercase; letter-spacing:1px; text-align:center;}
+  .footer-bottom{border-top:1px solid var(--panel-border); padding:22px 0; text-align:center; color:var(--text-faint); font-size:12.5px;}
+
+  @media (max-width:760px){
+    .mobile-hide{display:none;}
+    .hero-meta{grid-template-columns:1fr 1fr;}
+    section{padding:56px 0;}
+    .contact-band{padding:28px;}
+    .service-card{padding:28px;}
+  }
+  @media (min-width:900px){ .scroll-badge{display:flex;} }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">scalarix<span class="dot">.</span>uk</div>
+    <ul class="mobile-hide">
+      <li><a href="#agent">Agent</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Remote-First Agentic AI Consultancy</div>
+    <h1>We don't automate tasks. <span class="grad">We engineer the decisions behind them.</span></h1>
+    <p class="hero-sub">
+      Scalarix builds agentic AI systems for FinTech and Banking: risk models, pricing engines, and
+      compliance-safe automation, shipped by engineers who've actually worked inside regulated balance
+      sheets. Agentic AI is the newest layer we build, sitting on top of 15 years of foundational
+      delivery in digital rebuild, data engineering, and cloud adoption inside regulated institutions.
+    </p>
+    <div class="cap-badges">
+      <span class="cap-badge">AI Risk Modelling</span>
+      <span class="cap-badge">AI Pricing Strategy</span>
+      <span class="cap-badge">AI Transformation</span>
+      <span class="cap-badge">Open Banking Agents</span>
+      <span class="cap-badge">15+ Yrs Digital, Data &amp; Cloud</span>
+    </div>
+    <div class="hero-ctas">
+      <a href="#agent" class="btn btn-primary">Talk to the Scalarix Agent</a>
+      <a href="#portfolio" class="btn btn-ghost">See Our Work</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+
+    <div class="hero-meta">
+      <div><div class="num">$1.2B+</div><div class="lbl">Value delivered</div></div>
+      <div><div class="num">2M+</div><div class="lbl">End users shipped</div></div>
+      <div><div class="num">18 MO</div><div class="lbl">Fastest 0 → scale build</div></div>
+      <div><div class="num">15+ YRS</div><div class="lbl">Digital, data &amp; cloud foundation</div></div>
+    </div>
+  </div>
+
+  <div class="scroll-badge">
+    <svg class="scroll-badge-spin" viewBox="0 0 100 100">
+      <defs><path id="circlePath" d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0"/></defs>
+      <text font-size="7.4" letter-spacing="2" fill="currentColor">
+        <textPath href="#circlePath">SCROLL TO EXPLORE • SCROLL TO EXPLORE • </textPath>
+      </text>
+    </svg>
+    <span class="scroll-badge-arrow">↓</span>
+  </div>
+</section>
+
+<div class="marquee-section">
+  <div class="marquee-wrap">
+    <div class="marquee-track" id="marquee-track"></div>
+  </div>
+</div>
+
+<div class="tool-strip wrap">
+  <div class="tool-strip-headline">15+ years of Digital Rebuild, Data Engineering &amp; Cloud Adoption, the foundation agentic AI builds on.</div>
+  <div class="tool-strip-label">Built On</div>
+  <div class="tool-row">
+    <span class="tool-name">AWS</span><span class="dot-sep">•</span>
+    <span class="tool-name">Azure</span><span class="dot-sep">•</span>
+    <span class="tool-name">Python</span><span class="dot-sep">•</span>
+    <span class="tool-name">LangChain</span><span class="dot-sep">•</span>
+    <span class="tool-name">n8n</span><span class="dot-sep">•</span>
+    <span class="tool-name">Snowflake</span><span class="dot-sep">•</span>
+    <span class="tool-name">Open Banking APIs</span>
+  </div>
+</div>
+
+<section id="agent">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">01 · The Scalarix Agent</div>
+      <h2>Ask it what a CXO would ask</h2>
+      <p class="section-desc">
+        A live prototype of the interaction pattern we design for clients. Ask it about risk modelling,
+        pricing engines, compliance, or how an engagement actually runs.
+      </p>
+    </div>
+
+    <div class="terminal">
+      <div class="terminal-bar">
+        <span class="r"></span><span class="y"></span><span class="g"></span>
+        <span class="terminal-title">scalarix-agent · ai-readiness-console</span>
+      </div>
+      <div class="terminal-body">
+        <div id="chat-log">
+          <div class="msg agent">
+            <div class="who">SCALARIX_AGENT</div>
+            <div class="bubble">Hi, I'm the Scalarix AI Readiness Agent. Ask me about risk modelling, pricing strategy, Open Banking agents, compliance, or how engagements typically run.</div>
+          </div>
+        </div>
+        <div class="chips">
+          <span class="chip" data-q="What does an AI risk model actually look like?">AI risk modelling</span>
+          <span class="chip" data-q="How do you handle FCA and PRA compliance?">FCA / PRA compliance</span>
+          <span class="chip" data-q="Can you build on top of our legacy core banking system?">Works with legacy cores?</span>
+          <span class="chip" data-q="What does an engagement cost and how is it structured?">Engagement cost</span>
+          <span class="chip" data-q="How fast can we start a pilot?">Pilot timeline</span>
+          <span class="chip" data-q="Is our data safe in this architecture?">Data &amp; PII safety</span>
+          <span class="chip" data-q="What's your foundation beyond AI?">Foundation beyond AI</span>
+        </div>
+        <div class="chat-input-row">
+          <input id="chat-input" type="text" placeholder="Ask about risk modelling, pricing, compliance, engagement structure..." autocomplete="off">
+          <button id="chat-send">SEND</button>
+        </div>
+        <div class="agent-note">// Backed by a live LLM scoped to Scalarix's services, risk models, pricing, and compliance approach. Falls back to a small local FAQ if the live agent is ever unreachable.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">02 · Services</div>
+      <h2>What we build</h2>
+      <p class="section-desc">Six capability areas, each scoped to the way regulated financial institutions actually buy and govern technology. Built on 15 years of digital rebuild, data engineering, and cloud adoption underneath the agentic AI layer.</p>
+    </div>
+    <div class="service-stack">
+      <div class="service-card card-cream">
+        <div class="service-num">01</div>
+        <h3>AI Consulting for FinTech</h3>
+        <p>Strategy and opportunity mapping across underwriting, servicing, and compliance workflows, so you know where agentic AI earns its place on the roadmap and where it doesn't.</p>
+        <a href="#contact" class="pill-link">Explore →</a>
+      </div>
+      <div class="service-card card-dark">
+        <div class="service-num">02</div>
+        <h3>AI Transformation for Banks</h3>
+        <p>Core modernisation, agentic workflow design, and safe-AI rollout governance for institutions operating under real regulatory weight.</p>
+        <a href="#contact" class="pill-link">Explore →</a>
+      </div>
+      <div class="service-card card-cream">
+        <div class="service-num">03</div>
+        <h3>AI Risk Modelling</h3>
+        <p>Credit risk, fraud, and exposure models built and validated with model-risk-management rigor. Back-tested, documented, and ready for sign-off, not just a notebook.</p>
+        <a href="#contact" class="pill-link">Explore →</a>
+      </div>
+      <div class="service-card card-dark">
+        <div class="service-num">04</div>
+        <h3>AI Pricing Strategy</h3>
+        <p>Dynamic, risk-adjusted pricing engines for lending, insurance, and deposit products, built to reprice continuously instead of on a quarterly cycle.</p>
+        <a href="#contact" class="pill-link">Explore →</a>
+      </div>
+      <div class="service-card card-cream">
+        <div class="service-num">05</div>
+        <h3>Open Banking &amp; Agentic Workflows</h3>
+        <p>LLM-driven agents that parse Open Banking and Account Aggregator feeds into underwriting-ready decisions in under 60 seconds.</p>
+        <a href="#contact" class="pill-link">Explore →</a>
+      </div>
+      <div class="service-card card-dark">
+        <div class="service-num">06</div>
+        <h3>Zero-Trust RegTech &amp; PII Guardrails</h3>
+        <p>Automated PII-scrubbing proxies and compliance-by-design pipelines for GDPR, FCA, and PRA environments. It's the mandatory front door for every prompt an internal agent sends to a model.</p>
+        <a href="#contact" class="pill-link">Explore →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">03 · Our Work</div>
+      <h2 class="big">PORTFOLIO</h2>
+      <p class="section-desc">Every system below is designed to run inside a regulated environment. Some are shipped and delivered, others are engagement blueprints for the problems we hear most from FinTech and Banking CXOs, and each one is labelled so you know which is which.</p>
+    </div>
+
+    <div class="filter-row" id="filter-row">
+      <button class="filter-pill active" data-filter="all">All</button>
+      <button class="filter-pill" data-filter="risk">AI Risk Modelling</button>
+      <button class="filter-pill" data-filter="pricing">AI Pricing Strategy</button>
+      <button class="filter-pill" data-filter="transformation">AI Transformation</button>
+      <button class="filter-pill" data-filter="openbanking">Open Banking Agents</button>
+      <button class="filter-pill" data-filter="regtech">RegTech</button>
+    </div>
+
+    <div class="portfolio-grid" id="portfolio-grid">
+      <div class="p-card" data-category="transformation">
+        <div class="p-thumb p-thumb-1"><span class="glyph">TX</span></div>
+        <div class="p-body">
+          <div class="p-tag live"><span class="dot"></span>AI Transformation · Delivered</div>
+          <div class="p-title">Enterprise FinTech SuperApp</div>
+          <div class="p-desc">Retail credit &amp; BFSI group · 30M+ customer base</div>
+          <div class="p-metric"><b>2M+</b> users in 18 months <span class="arrow">→</span></div>
+        </div>
+      </div>
+
+      <div class="p-card" data-category="risk">
+        <div class="p-thumb p-thumb-2"><span class="glyph">RM</span></div>
+        <div class="p-body">
+          <div class="p-tag blueprint"><span class="dot"></span>AI Risk Modelling · Blueprint</div>
+          <div class="p-title">Real-Time Credit Risk Scoring Agent</div>
+          <div class="p-desc">Built for: challenger banks &amp; specialist lenders</div>
+          <div class="p-metric"><b>&lt;60s</b> design target for decisioning <span class="arrow">→</span></div>
+        </div>
+      </div>
+
+      <div class="p-card" data-category="pricing">
+        <div class="p-thumb p-thumb-3"><span class="glyph">PX</span></div>
+        <div class="p-body">
+          <div class="p-tag blueprint"><span class="dot"></span>AI Pricing Strategy · Blueprint</div>
+          <div class="p-title">Dynamic Risk-Adjusted Pricing Engine</div>
+          <div class="p-desc">Built for: insurance &amp; consumer lending</div>
+          <div class="p-metric"><b>Continuous</b> vs. quarterly repricing <span class="arrow">→</span></div>
+        </div>
+      </div>
+
+      <div class="p-card" data-category="openbanking">
+        <div class="p-thumb p-thumb-4"><span class="glyph">OB</span></div>
+        <div class="p-body">
+          <div class="p-tag blueprint"><span class="dot"></span>Open Banking Agents · Blueprint</div>
+          <div class="p-title">Open Banking Underwriting Parser</div>
+          <div class="p-desc">Built for: digital-first lenders</div>
+          <div class="p-metric"><b>AA feed</b> → decision-ready in &lt;60s <span class="arrow">→</span></div>
+        </div>
+      </div>
+
+      <div class="p-card" data-category="regtech">
+        <div class="p-thumb p-thumb-5"><span class="glyph">RT</span></div>
+        <div class="p-body">
+          <div class="p-tag blueprint"><span class="dot"></span>RegTech · Blueprint</div>
+          <div class="p-title">Zero-Trust PII Guardrail for LLM Gateways</div>
+          <div class="p-desc">Built for: banks deploying internal copilots</div>
+          <div class="p-metric"><b>By design</b> GDPR / FCA / PRA aligned <span class="arrow">→</span></div>
+        </div>
+      </div>
+
+      <div class="p-card" data-category="transformation">
+        <div class="p-thumb p-thumb-6"><span class="glyph">LM</span></div>
+        <div class="p-body">
+          <div class="p-tag blueprint"><span class="dot"></span>AI Transformation · Blueprint</div>
+          <div class="p-title">Legacy Core → Agentic Workflow Migration</div>
+          <div class="p-desc">Built for: Insurtech &amp; BFSI modernisation</div>
+          <div class="p-metric"><b>&lt;5 min</b> target DIY journey <span class="arrow">→</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span><span class="dot live"></span>Delivered (a completed engagement)</span>
+      <span><span class="dot blueprint"></span>Blueprint (a representative scope, not yet delivered for a named client)</span>
+    </div>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">04 · How We Work</div>
+      <h2>A process built for regulated environments</h2>
+      <p class="section-desc">Six steps, not six months of workshops. Click a row to expand.</p>
+    </div>
+    <div class="row-list">
+      <div class="row cap-row">
+        <button class="row-head">
+          <span class="row-num">01</span>
+          <span class="row-title">Discovery &amp; Model-Risk Mapping</span>
+          <span class="row-icon">↓</span>
+        </button>
+        <div class="row-body"><p>Scope the decision you want to automate and map it against your existing model-risk and compliance framework before a line of code is written.</p></div>
+      </div>
+      <div class="row cap-row">
+        <button class="row-head">
+          <span class="row-num">02</span>
+          <span class="row-title">Agentic Architecture Design</span>
+          <span class="row-icon">↓</span>
+        </button>
+        <div class="row-body"><p>Bounded, auditable agent workflows, not a single black-box model, so every decision has a traceable path back to its inputs.</p></div>
+      </div>
+      <div class="row cap-row">
+        <button class="row-head">
+          <span class="row-num">03</span>
+          <span class="row-title">Compliance-by-Design Build</span>
+          <span class="row-icon">↓</span>
+        </button>
+        <div class="row-body"><p>PII-scrubbing, GDPR / FCA / PRA-aligned pipelines, and zero-trust data handling built into the architecture from day one, not bolted on before audit.</p></div>
+      </div>
+      <div class="row cap-row">
+        <button class="row-head">
+          <span class="row-num">04</span>
+          <span class="row-title">Embedded Delivery Pod</span>
+          <span class="row-icon">↓</span>
+        </button>
+        <div class="row-body"><p>A small, senior, remote-first pod embeds directly with your team for the build. No large bench, no extra account-management layer.</p></div>
+      </div>
+      <div class="row cap-row">
+        <button class="row-head">
+          <span class="row-num">05</span>
+          <span class="row-title">Validation &amp; Model Governance</span>
+          <span class="row-icon">↓</span>
+        </button>
+        <div class="row-body"><p>Back-testing, shadow-mode validation, and documentation your model-risk function can actually sign off on.</p></div>
+      </div>
+      <div class="row cap-row">
+        <button class="row-head">
+          <span class="row-num">06</span>
+          <span class="row-title">Handover &amp; Enablement</span>
+          <span class="row-icon">↓</span>
+        </button>
+        <div class="row-body"><p>Your team owns the system at the end. It's documented, monitored, and ready for internal iteration, not dependent on us forever.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">05 · FAQ</div>
+      <h2>Questions CXOs ask first</h2>
+    </div>
+    <div class="row-list">
+      <div class="row faq-row">
+        <button class="row-head">
+          <span class="row-num">01</span>
+          <span class="row-title">How is this different from a generic AI automation agency?</span>
+          <span class="row-icon">↓</span>
+        </button>
+        <div class="row-body"><p>We only work in regulated financial environments. Every build assumes model risk, FCA/PRA expectations, and PII handling from day one, not as an afterthought bolted on before audit.</p></div>
+      </div>
+      <div class="row faq-row">
+        <button class="row-head">
+          <span class="row-num">02</span>
+          <span class="row-title">Do you only do AI, or also the foundational work?</span>
+          <span class="row-icon">↓</span>
+        </button>
+        <div class="row-body"><p>Agentic AI sits on top of 15 years of digital rebuild, data engineering, and cloud adoption. If your data platform or core isn't AI-ready yet, we scope that foundation first instead of bolting agents onto something that can't support them.</p></div>
+      </div>
+      <div class="row faq-row">
+        <button class="row-head">
+          <span class="row-num">03</span>
+          <span class="row-title">Do you work alongside our legacy core banking system?</span>
+          <span class="row-icon">↓</span>
+        </button>
+        <div class="row-body"><p>Yes. Engagements are designed to sit on top of existing cores via APIs and Open Banking-style integration layers, not a rip-and-replace.</p></div>
+      </div>
+      <div class="row faq-row">
+        <button class="row-head">
+          <span class="row-num">04</span>
+          <span class="row-title">How quickly can we start a pilot?</span>
+          <span class="row-icon">↓</span>
+        </button>
+        <div class="row-body"><p>Most engagements open with a scoped Discovery &amp; Model-Risk Mapping phase, typically four to six weeks, before any production build begins.</p></div>
+      </div>
+      <div class="row faq-row">
+        <button class="row-head">
+          <span class="row-num">05</span>
+          <span class="row-title">What does an engagement cost and how is it structured?</span>
+          <span class="row-icon">↓</span>
+        </button>
+        <div class="row-body"><p>It's scoped to the work: a fixed-fee Discovery &amp; Roadmap, a retainer-based Embedded Delivery Pod, or a fixed-scope build. Share the brief and we'll come back with a structure.</p></div>
+      </div>
+      <div class="row faq-row">
+        <button class="row-head">
+          <span class="row-num">06</span>
+          <span class="row-title">Is the Scalarix Agent on this page a real deployed system?</span>
+          <span class="row-icon">↓</span>
+        </button>
+        <div class="row-body"><p>Yes. It's a live agent backed by a language model, scoped to Scalarix's own services and approach through a system prompt, not a generic assistant. If the live connection is ever down it quietly falls back to a small local FAQ, so it always answers something sensible.</p></div>
+      </div>
+      <div class="row faq-row">
+        <button class="row-head">
+          <span class="row-num">07</span>
+          <span class="row-title">How do we get in touch?</span>
+          <span class="row-icon">↓</span>
+        </button>
+        <div class="row-body"><p>nick@scalarix.uk, or use the contact section below.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-band">
+      <h2>Let's engineer the decision layer</h2>
+      <p>Remote-first, UK-anchored, working with FinTech and Banking teams across London, Manchester, and beyond. Tell us the decision you want to automate.</p>
+      <div class="contact-links">
+        <a href="mailto:nick@scalarix.uk" class="btn btn-primary">nick@scalarix.uk</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-contact">
+    <div class="footer-label">Contact</div>
+    <a href="mailto:nick@scalarix.uk">nick@scalarix.uk</a>
+    <div class="footer-note">Remote-first · UK-anchored · London &amp; Manchester</div>
+  </div>
+  <div class="footer-mark">
+    <div class="footer-logo">S</div>
+    <div class="footer-tagline">Agentic AI for FinTech &amp; Banking</div>
+  </div>
+  <div class="wrap footer-bottom">© <span id="year"></span> Scalarix. All rights reserved.</div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ---- Marquee: build the repeating strip twice for a seamless loop ----
+  (function buildMarquee(){
+    const words = ['SCALARIX', 'AGENTIC AI FOR FINTECH', 'SCALARIX', 'AI RISK MODELLING', 'SCALARIX', 'REMOTE-FIRST'];
+    const track = document.getElementById('marquee-track');
+    for(let rep = 0; rep < 2; rep++){
+      words.forEach((w, i) => {
+        const span = document.createElement('span');
+        span.textContent = w;
+        if(i % 2 === 1) span.classList.add('dim');
+        track.appendChild(span);
+      });
+    }
+  })();
+
+  // ---- Accordion rows (approach + FAQ) ----
+  function setupAccordion(selector){
+    document.querySelectorAll(selector).forEach(row => {
+      const head = row.querySelector('.row-head');
+      const body = row.querySelector('.row-body');
+      head.addEventListener('click', () => {
+        const opening = !row.classList.contains('open');
+        row.classList.toggle('open', opening);
+        body.style.maxHeight = opening ? body.scrollHeight + 'px' : null;
+      });
+    });
+  }
+  setupAccordion('.cap-row');
+  setupAccordion('.faq-row');
+
+  // ---- Portfolio filter ----
+  const filterPills = document.querySelectorAll('.filter-pill');
+  const portfolioCards = document.querySelectorAll('.p-card');
+  filterPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      filterPills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      const filter = pill.getAttribute('data-filter');
+      portfolioCards.forEach(card => {
+        const match = filter === 'all' || card.getAttribute('data-category') === filter;
+        card.style.display = match ? 'flex' : 'none';
+      });
+    });
+  });
+
+  // ---- Scalarix Agent: lightweight keyword-matched prototype for CXO FAQs ----
+  const knowledgeBase = [
+    {
+      keys: ['risk model', 'risk scoring', 'credit risk', 'fraud', 'underwrit'],
+      answer: "Our risk models combine traditional credit and fraud features with agentic orchestration: a bounded pipeline that scores, explains, and flags for human review instead of relying on a single opaque model. Every model ships with back-testing and documentation your model-risk function can sign off on."
+    },
+    {
+      keys: ['pricing', 'price', 'repric'],
+      answer: "We build dynamic, risk-adjusted pricing engines for lending, insurance, and deposit products, designed to reprice continuously against live risk and market signals instead of on a quarterly manual cycle."
+    },
+    {
+      keys: ['fca', 'pra', 'compliance', 'regulat', 'gdpr', 'pii', 'privacy', 'zero-trust', 'zero trust', 'data masking'],
+      answer: "Compliance is architected in, not bolted on. Every build includes zero-trust PII-scrubbing in front of any model call, and pipelines are designed against GDPR, FCA, and PRA expectations from the first sprint, not retrofitted before an audit."
+    },
+    {
+      keys: ['legacy', 'core bank', 'integrat', 'existing system'],
+      answer: "Yes. Our engagements are designed to sit on top of your existing core via APIs and Open Banking-style integration layers. We don't propose a rip-and-replace. We build the agentic layer that sits in front of what you already run."
+    },
+    {
+      keys: ['open banking', 'account aggregator', ' aa ', 'api'],
+      answer: "We build agents that parse Open Banking and Account Aggregator feeds directly into underwriting-ready decisions, usually landing on a decision in under 60 seconds."
+    },
+    {
+      keys: ['cost', 'price of', 'budget', 'how much', 'day rate', 'engagement structure', 'retainer'],
+      answer: "Engagements are scoped to the work: a fixed-fee Discovery & Roadmap, a retainer-based Embedded Delivery Pod, or a fixed-scope build. Share the brief and we'll come back with a structure and a number."
+    },
+    {
+      keys: ['pilot', 'timeline', 'how fast', 'how long', 'start'],
+      answer: "Most engagements open with a four-to-six week Discovery & Model-Risk Mapping phase before any production build begins. That's enough to scope the decision properly without a six-month workshop cycle."
+    },
+    {
+      keys: ['data safe', 'security', 'data leave', 'data residency'],
+      answer: "PII is scrubbed before it ever reaches a model, including third-party LLMs, as a mandatory step in the pipeline rather than an optional one. We scope data handling and residency requirements with your security team during Discovery."
+    },
+    {
+      keys: ['foundation', 'foundational', 'digital rebuild', 'data engineering', 'cloud adoption', '15 year', 'fifteen year'],
+      answer: "Agentic AI is the newest layer, not the whole story. Underneath it sits 15 years of foundational delivery in digital rebuild, data engineering, and cloud adoption inside regulated institutions. That's the groundwork that makes an agentic system safe to deploy, not just impressive in a demo."
+    },
+    {
+      keys: ['team', 'remote', 'who are you', 'about scalarix', 'who is scalarix'],
+      answer: "Scalarix is a remote-first consultancy anchored in the UK, working with FinTech and Banking teams across London, Manchester, and beyond. Engagements run as a small, senior, embedded pod rather than a large bench, built on 15 years of digital rebuild, data engineering, and cloud adoption experience."
+    },
+    {
+      keys: ['is this real', 'are you real', 'is this a prototype', 'is this fake', 'actually work', 'is this live', 'what model', 'what llm', 'gpt', 'chatgpt'],
+      answer: "Right now you're talking to the local fallback version of this agent. The live version runs on a language model scoped to Scalarix's own services and approach. If you're seeing this, the live connection is temporarily down, so reach nick@scalarix.uk for anything specific."
+    },
+    {
+      keys: ['contact', 'reach', 'email', 'phone', 'get in touch'],
+      answer: "You can reach us at nick@scalarix.uk, or use the contact section below."
+    }
+  ];
+
+  function findAnswer(question){
+    const q = question.toLowerCase();
+    for(const entry of knowledgeBase){
+      if(entry.keys.some(k => q.includes(k))) return entry.answer;
+    }
+    return "That's outside what this prototype has indexed yet. For anything not covered here, the fastest path is a direct message: nick@scalarix.uk.";
+  }
+
+  const chatLog = document.getElementById('chat-log');
+  const chatInput = document.getElementById('chat-input');
+  const chatSend = document.getElementById('chat-send');
+
+  function appendMessage(who, text, cls){
+    const wrap = document.createElement('div');
+    wrap.className = 'msg ' + cls;
+    const whoEl = document.createElement('div');
+    whoEl.className = 'who';
+    whoEl.textContent = who;
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.textContent = text;
+    wrap.appendChild(whoEl);
+    wrap.appendChild(bubble);
+    chatLog.appendChild(wrap);
+    chatLog.scrollTop = chatLog.scrollHeight;
+    return bubble;
+  }
+
+  function updateMessage(bubbleEl, text){
+    bubbleEl.textContent = text;
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+
+  // Calls the live agent at /api/chat (a Cloudflare Pages Function backed by
+  // an LLM, see functions/api/chat.js). If that endpoint isn't deployed yet,
+  // isn't configured with an API key, or is unreachable, this quietly falls
+  // back to the local keyword-matched knowledge base so the widget still
+  // answers something sensible either way.
+  async function getAgentReply(question){
+    try{
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ message: question })
+      });
+      if(!res.ok) throw new Error('agent unavailable');
+      const data = await res.json();
+      if(!data || !data.reply) throw new Error('no reply');
+      return data.reply;
+    }catch(err){
+      return findAnswer(question);
+    }
+  }
+
+  async function handleQuestion(question){
+    if(!question || !question.trim()) return;
+    appendMessage('YOU', question, 'user');
+    chatInput.value = '';
+    const bubble = appendMessage('SCALARIX_AGENT', 'Thinking...', 'agent');
+    const reply = await getAgentReply(question);
+    updateMessage(bubble, reply);
+  }
+
+  chatSend.addEventListener('click', () => handleQuestion(chatInput.value));
+  chatInput.addEventListener('keydown', (e) => { if(e.key === 'Enter') handleQuestion(chatInput.value); });
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => handleQuestion(chip.getAttribute('data-q')));
+  });
+</script>
+
+</body>
+</html>
