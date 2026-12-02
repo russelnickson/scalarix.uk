@@ -44,37 +44,22 @@ the steps below.
 
 The Function itself has already been verified end to end with a local `wrangler pages dev` run: the
 static page serves, `POST /api/chat` correctly parses a request and returns the "not configured yet"
-error until a key is present, and an empty message is correctly rejected with a 400. The only two
-things left are account-specific and have to happen on your machine, not through an assistant,
-because they involve your own login and your own secret key:
+error until a key is present, and an empty message is correctly rejected with a 400. Setup:
 
 1. **Get an Anthropic API key.** Create one at
    [console.anthropic.com](https://console.anthropic.com) under *API Keys*.
-2. **Log in and deploy**, from a terminal on your own machine (this needs a real browser on the same
-   machine as the CLI, so it has to be your actual Terminal, not a remote/sandboxed shell). Do not
-   pass `--branch=main` or any other `--branch` value: this project's production branch is literally
-   named `production`, not `main`, and a deploy with the wrong branch name lands as a non-production
-   Preview deployment that neither `scalarix.pages.dev` nor `scalarix.uk` will ever show, with no
-   error to warn you. Running the bare command below (no `--branch` flag) is what reliably lands on
-   production, confirmed via `npx wrangler pages deployment list --project-name=scalarix`:
-   ```
-   cd ~/Code/scalarix
-   npx wrangler login
-   npx wrangler pages deploy . --project-name=scalarix
-   ```
-3. **Set the API key as a secret**, not a plain environment variable, so it never shows up in the
-   dashboard or build logs in plain text:
+2. **Deploys are automatic.** The Cloudflare Pages project `scalarix` is connected to
+   `russelnickson/scalarix.uk`. Every merge to `main` deploys to production (scalarix.uk), and every
+   pull request gets its own preview URL. There's no `wrangler pages deploy` step any more; don't
+   deploy by hand, or production can drift from what's in `main`.
+3. **The API key is a secret in Cloudflare**, never in the repo: Pages project → *Settings →
+   Variables and secrets* → `ANTHROPIC_API_KEY` (type: Secret). It's already set for Production.
+   Add it for Preview too if you want PR previews to have a working agent. To rotate it:
    ```
    npx wrangler pages secret put ANTHROPIC_API_KEY --project-name=scalarix
    ```
-   It will prompt you to paste the key, then store it server-side only, and confirm with "Success!
-   Uploaded secret ANTHROPIC_API_KEY" (if that line doesn't appear, it didn't save, check with
-   `npx wrangler pages secret list --project-name=scalarix`). Equivalently, in the dashboard: your
-   Pages project → *Settings → Environment variables → Secrets → Add secret*, named
-   `ANTHROPIC_API_KEY`. Set it for both Production and Preview if you want previews to also have a
-   working agent.
-4. **Redeploy** after setting the secret (`npx wrangler pages deploy . --project-name=scalarix`
-   again, still with no `--branch` flag), so the Function picks it up. A secret attaches at deploy
+4. **After changing a secret**, redeploy so the Function picks it up: Cloudflare dashboard →
+   *Deployments* → latest production deployment → *Retry deployment*. A secret attaches at deploy
    time, not retroactively to whatever's already live.
 5. **Verify it's actually live**, since the widget silently falls back to a local FAQ on any failure
    and won't visibly tell you something's wrong:
